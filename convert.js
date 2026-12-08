@@ -1,6 +1,6 @@
 /* 火星文转换引擎
  * convert(text, level) → string
- * 依赖 dict.js 提供的 WORDS / CHARS / DECOR_* 全局变量
+ * 依赖 dict.js 提供的 CHARS / DECOR_* 全局变量
  */
 
 var LEVELS = {
@@ -45,20 +45,7 @@ function convert(text, level) {
   var i = 0;
 
   while (i < chars.length) {
-    /* 词组最长匹配（最多 3 字），档位允许且概率命中才替换 */
-    var hitWord = null, hitLen = 0;
-    for (var len = Math.min(3, chars.length - i); len >= 2; len--) {
-      var sub = chars.slice(i, i + len).join('');
-      var w = WORDS[sub];
-      if (w && cfg.techs.indexOf(w.t) !== -1) { hitWord = w; hitLen = len; break; }
-    }
-    if (hitWord) {
-      out += (Math.random() < cfg.p) ? pickOf(hitWord.v) : chars.slice(i, i + hitLen).join('');
-      i += hitLen;
-      continue;
-    }
-
-    /* 单字兜底 */
+    /* 单字查典，未收录字符原样保留 */
     var ch = chars[i];
     var entry = CHARS[ch];
     if (entry && Math.random() < cfg.p) {
