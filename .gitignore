@@ -1,0 +1,11 @@
+# IDE / tool artifacts
+.trae/
+.trae-html-share-packages/
+.screenshots/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log

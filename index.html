@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>火星文转换器 · MartianLingo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>火星文转换器</h1>
+      <p class="sub">中文一键变火星文，复制去 QQ / 微信 / 贴吧</p>
+    </header>
+
+    <div class="levels" role="tablist" aria-label="转换风格">
+      <button class="level" data-level="light" role="tab" aria-selected="false" title="少量生僻字，保证可读">轻度</button>
+      <button class="level" data-level="standard" role="tab" aria-selected="true" title="四种手法混合">标准</button>
+      <button class="level" data-level="heavy" role="tab" aria-selected="false" title="全量替换 + 非主流符号">重度</button>
+    </div>
+
+    <div class="field">
+      <span class="field-label">输入中文</span>
+      <textarea id="input" rows="3" placeholder="输入一句中文，例如：我也会火星体"></textarea>
+    </div>
+
+    <div class="field">
+      <span class="field-label">火星文输出</span>
+      <div class="output-card">
+        <p id="output" class="output-text is-empty">火星文会出现在这里</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="reroll" class="btn btn-ghost">换一批</button>
+      <button id="copy" class="btn btn-primary">复制</button>
+    </div>
+
+    <p class="tip">同一句话每次转换结果都不同，不满意就点「换一批」。</p>
+  </main>
+
+  <script src="dict.js"></script>
+  <script src="convert.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
